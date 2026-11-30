@@ -64,6 +64,11 @@ body.reading{overflow:hidden;}
   .row.r4 img{flex:0 0 calc(50% - 4px)!important;width:calc(50% - 4px)!important;}
 }
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:root{--paper:#D6D2CA;--paper-ink:#1A4248;}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#24302F;--paper-ink:#D6EFF2;}}
+:root[data-theme="dark"]{--paper:#24302F;--paper-ink:#D6EFF2;}
+body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.23  0 0 0 0 0.2  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--paper-ink);}
+.caption{background:rgba(255,255,255,0.35);}
 </style>
 </head>
 <body>
