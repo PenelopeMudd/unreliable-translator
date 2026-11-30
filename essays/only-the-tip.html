@@ -51,6 +51,10 @@ body{font-family:var(--font-body);background:var(--ground);color:var(--ink);line
 .book-bar a{color:var(--muted);}
 .book-bar button:focus-visible,.book-bar a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 body.reading{overflow:hidden;}
+.book-cover{text-align:center;padding:24px;}
+.book-cover .cover-meta{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+.book-cover .cover-title{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:normal;font-style:italic;line-height:1.05;}
+.book-cover .cover-by{margin-top:18px;font-style:italic;color:var(--muted);}
 .essay-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-align:center;}
 @media(max-width:700px){
   .essay-nav{padding:14px 20px;}
@@ -119,13 +123,16 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
   <div class="book-bar">
     <button type="button" id="book-back">&larr; Back</button>
     <a href="#" id="book-scroll">Scroll instead</a>
-    <button type="button" id="book-next">Next &rarr;</button>
+    <button type="button" id="book-next">Click here &rarr;</button>
   </div>
 </div>
 <script>
 (function(){
   var wrap=document.querySelector('.comic-wrap');
   var pages=[];
+  var cover=document.createElement('div');cover.className='book-cover';
+  cover.innerHTML='<p class="cover-meta">Feline Entries &middot; Schr&ouml;dinger&rsquo;s Indoor Cat</p><p class="cover-title">Only the Tip</p><p class="cover-by">Kim Starkey</p>';
+  pages.push(cover);
   // One picture per page. The stretch caption and panels 12-15 stay together as one page.
   wrap.querySelectorAll('.row, .caption').forEach(function(el){
     if(el.classList.contains('caption'))return;
