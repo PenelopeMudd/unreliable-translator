@@ -42,7 +42,21 @@ body{font-family:var(--font-body);background:var(--ground);color:var(--ink);line
 .book[hidden]{display:none;}
 .book-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 16px 8px;}
 .book-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;}
-.book-stage > img{width:min(100%,900px);height:auto;}
+.page{margin:0 0 8px;}
+.book-stage .page{margin:0;}
+.book-stage .page[data-page="1"] img.cover{width:auto;max-width:100%;max-height:100%;}
+.book .row.r3,.book .row.dog{flex-direction:row!important;}
+.book .row.r3 img:nth-child(1){flex:586!important;width:0!important;}
+.book .row.r3 img:nth-child(2){flex:477!important;width:0!important;}
+.book .row.r3 img:nth-child(3){flex:475!important;width:0!important;}
+.book .row.dog img:nth-child(1){flex:717!important;width:0!important;}
+.book .row.dog img:nth-child(2){flex:708!important;width:0!important;}
+.book .row.dog img:nth-child(3){flex:726!important;width:0!important;}
+.book .row.r4{flex-wrap:nowrap!important;}
+.book .row.r4 img:nth-child(1){flex:257!important;width:0!important;}
+.book .row.r4 img:nth-child(2){flex:223!important;width:0!important;}
+.book .row.r4 img:nth-child(3){flex:296!important;width:0!important;}
+.book .row.r4 img:nth-child(4){flex:254!important;width:0!important;}
 .book-stage .group{display:flex;flex-direction:column;gap:8px;max-width:100%;max-height:100%;min-height:0;}
 .book-stage .group .row{margin:0;min-height:0;}
 .book-stage .group .caption{margin:0;}
@@ -79,9 +93,14 @@ body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:i
 </nav>
 <main class="comic-wrap">
   <h1 class="sr-only">Schr&ouml;dinger&rsquo;s Indoor Cat: Only the Tip</h1>
-  <img class="cover" src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/cover" width="1024" height="1536" alt="Cover: Feline Entries. Schrödinger&rsquo;s Indoor Cat. Only the Tip. Blue sits on her cushion at the window, watching the bird feeder.">
+  <!-- PAGE MAP (Kim, Nov 30 2026): a page holds once set; panel numbers belong to pages.
+       Page 1: cover. Page 2: panels 01-09. Page 3: panels 10-16. Page 4: panels 17-19. -->
+  <section class="page" data-page="1">
+    <img class="cover" src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/cover" width="1024" height="1536" alt="Cover: Feline Entries. Schrödinger&rsquo;s Indoor Cat. Only the Tip. Blue sits on her cushion at the window, watching the bird feeder.">
+  </section>
   <a class="turn-link top" href="#turn">Click here</a>
 
+  <section class="page" data-page="2">
   <div class="row r3">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/01.png" width="586" height="345" alt="Blue walks past Mama's feet in pink and green fluffy socks, by the green back door.">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/02.png" width="477" height="345" alt="Blue crosses the rug.">
@@ -97,7 +116,9 @@ body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:i
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/08.png" width="477" height="339" alt="Blue walks on as one ear turns.">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/09.png" width="475" height="339" alt="Blue sprawls at the window, her tail draped over the panel border.">
   </div>
+  </section>
 
+  <section class="page" data-page="3">
   <div class="row r1">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/10.png" width="1010" height="384" alt="Blue sleeps curled on her cushion. Caption: I never gave this much thought. I am an Indoor Cat. I have always been an Indoor Cat. It is a good life.">
   </div>
@@ -114,12 +135,15 @@ body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:i
   <div class="row r1">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/16.png" width="1010" height="385" alt="Blue sets off across the floor. Caption: Then I find Dog.">
   </div>
+  </section>
 
+  <section class="page" data-page="4">
   <div class="row dog">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/17.png" width="717" height="714" alt="Blue spots Dog's feathered tail at the edge of the frame. Caption: Dog has a tail.">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/18.png" width="708" height="714" alt="Blue swats the tail. Caption: I swipe it.">
     <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/19.png" width="726" height="714" alt="Blue walks off, head high, as Dog's nose edges in. Caption: This keeps him humble.">
   </div>
+  </section>
 
   <a class="turn-link" href="#turn">Click here</a>
   <footer class="essay-footer">Kim Starkey &middot; 2026</footer>
@@ -135,26 +159,23 @@ body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:i
 <script>
 (function(){
   var wrap=document.querySelector('.comic-wrap');
-  var pages=[];
-  pages.push(wrap.querySelector('img.cover').cloneNode(true));
-  // One picture per page. The stretch caption and panels 12-15 stay together as one page.
-  wrap.querySelectorAll('.row, .caption').forEach(function(el){
-    if(el.classList.contains('caption'))return;
-    if(el.classList.contains('r4')){
-      var g=document.createElement('div');g.className='group';
-      var cap=el.previousElementSibling;
-      if(cap&&cap.classList.contains('caption'))g.appendChild(cap.cloneNode(true));
-      g.appendChild(el.cloneNode(true));pages.push(g);return;
-    }
-    el.querySelectorAll('img').forEach(function(img){pages.push(img.cloneNode(true));});
-  });
+  // The book turns whole pages, in page order; each page holds its layout.
+  var pages=[].map.call(wrap.querySelectorAll('section.page'),function(sec){return sec.cloneNode(true);});
   var book=document.getElementById('book'),stage=document.getElementById('book-stage');
   var back=document.getElementById('book-back'),next=document.getElementById('book-next');
   var i=0;
+  function fit(){
+    var pg=pages[i]; if(!pg||i===0)return;
+    var W=stage.clientWidth-32, H=stage.clientHeight-28;
+    pg.style.width=W+'px';
+    for(var k=0;k<3;k++){var h=pg.scrollHeight; if(h<=H)break; pg.style.width=Math.floor(parseFloat(pg.style.width)*H/h)+'px';}
+  }
   function draw(){
     stage.innerHTML='';stage.appendChild(pages[i]);
     back.disabled=(i===0);next.disabled=(i===pages.length-1);
+    fit(); [].forEach.call(pages[i].querySelectorAll('img'),function(im){if(!im.complete)im.addEventListener('load',fit,{once:true});});
   }
+  window.addEventListener('resize',function(){if(!book.hidden)fit();});
   function go(d){var n=i+d;if(n<0||n>=pages.length)return;i=n;draw();}
   function open(){i=0;draw();book.hidden=false;document.body.classList.add('reading');next.focus();}
   function close(){book.hidden=true;document.body.classList.remove('reading');}
