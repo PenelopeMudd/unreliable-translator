@@ -4,30 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seeking the Misaligned — Kim Starkey</title>
+<link rel="stylesheet" href="../tokens.css">
 <style>
-:root{--ground:#F2EDE3;--ink:#1B3A4B;--muted:rgba(27,58,75,0.52);--amber:#C4883A;--rule:rgba(196,136,58,0.22);}
-@media(prefers-color-scheme:dark){:root{--ground:#0B1E28;--ink:#E8DDD2;--muted:rgba(232,221,210,0.52);--amber:#D09652;--rule:rgba(208,150,82,0.20);}}
-:root[data-theme="dark"]{--ground:#0B1E28;--ink:#E8DDD2;--muted:rgba(232,221,210,0.52);--amber:#D09652;--rule:rgba(208,150,82,0.20);}
-:root[data-theme="light"]{--ground:#F2EDE3;--ink:#1B3A4B;--muted:rgba(27,58,75,0.52);--amber:#C4883A;--rule:rgba(196,136,58,0.22);}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Times New Roman',Times,serif;background:var(--ground);color:var(--ink);line-height:1.65;min-height:100vh;}
+body{font-family:var(--font-body);background:var(--ground);color:var(--ink);line-height:1.65;min-height:100vh;}
 .essay-nav{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--rule);padding:16px 52px;display:flex;align-items:baseline;justify-content:space-between;}
 .back{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.15s;}
-.back:hover{color:var(--amber);}
+.back:hover{color:var(--accent);}
 .nav-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
 .essay-wrap{max-width:680px;margin:0 auto;padding:64px 32px 100px;}
-.essay-meta{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--amber);margin-bottom:20px;}
+.essay-meta{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
 .essay-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:normal;font-style:italic;line-height:1.1;margin-bottom:32px;letter-spacing:-0.01em;border-bottom:1px solid var(--rule);padding-bottom:28px;}
 .essay-body p{font-size:1.05rem;line-height:1.78;margin-bottom:1.4em;}
 .letter-close{margin-top:2.5em;font-size:1.05rem;line-height:1.78;}
 .essay-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-align:center;}
 @media(max-width:640px){.essay-nav{padding:14px 20px;}.essay-wrap{padding:40px 20px 72px;}}
-a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 </style>
 </head>
 <body>
 <nav class="essay-nav">
-  <a class="back" href="../index.html">&larr; The Writer</a>
+  <a class="back" href="../index.html#writer">&larr; The Writer</a>
   <span class="nav-label">An Unreliable Translator</span>
 </nav>
 <main class="essay-wrap">

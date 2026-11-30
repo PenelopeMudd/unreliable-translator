@@ -4,50 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ring-a-ding-ding, You're Going to Disney! — An Unreliable Translator</title>
+<link rel="stylesheet" href="../tokens.css">
 <style>
-:root {
-  --ground:     #F2EDE3;
-  --ground-mid: #EAE4D6;
-  --ink:        #1B3A4B;
-  --muted:      rgba(27,58,75,0.52);
-  --amber:      #C4883A;
-  --rule:       rgba(196,136,58,0.22);
-  --rule-dark:  rgba(27,58,75,0.18);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground:     #0B1E28;
-    --ground-mid: #0F2532;
-    --ink:        #E8DDD2;
-    --muted:      rgba(232,221,210,0.52);
-    --amber:      #D09652;
-    --rule:       rgba(208,150,82,0.20);
-    --rule-dark:  rgba(232,221,210,0.14);
-  }
-}
-:root[data-theme="dark"] {
-  --ground:     #0B1E28;
-  --ground-mid: #0F2532;
-  --ink:        #E8DDD2;
-  --muted:      rgba(232,221,210,0.52);
-  --amber:      #D09652;
-  --rule:       rgba(208,150,82,0.20);
-  --rule-dark:  rgba(232,221,210,0.14);
-}
-:root[data-theme="light"] {
-  --ground:     #F2EDE3;
-  --ground-mid: #EAE4D6;
-  --ink:        #1B3A4B;
-  --muted:      rgba(27,58,75,0.52);
-  --amber:      #C4883A;
-  --rule:       rgba(196,136,58,0.22);
-  --rule-dark:  rgba(27,58,75,0.18);
-}
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Times New Roman', Times, serif;
+  font-family:var(--font-body);
   background: var(--ground);
   background-image: linear-gradient(170deg, var(--ground) 0%, var(--ground-mid) 100%);
   background-attachment: fixed;
@@ -63,7 +26,7 @@ body {
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   text-decoration: none;
   margin-bottom: 2rem;
   transition: opacity 0.15s;
@@ -83,13 +46,10 @@ body {
 .chapter-nav a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
 .chapter-nav a:hover { color: var(--ink); }
 .chapter-nav .active { color: var(--ink); font-weight: 600; }
-.chapter-nav .coming { color: rgba(27,58,75,0.22); pointer-events: none; }
-@media (prefers-color-scheme: dark) {
-  .chapter-nav .coming { color: rgba(232,221,210,0.20); }
-}
+.chapter-nav .coming { color: var(--rule-strong); pointer-events: none; }
 
 header {
-  border-bottom: 1px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-strong);
   margin-bottom: 2.25rem;
   padding-bottom: 1.25rem;
 }
@@ -106,7 +66,7 @@ p { margin-bottom: 1.5em; }
 a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--amber);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
   transition: text-decoration-color 0.15s;
@@ -114,7 +74,7 @@ a {
 a:hover { text-decoration-color: var(--ink); }
 
 .pull-quote {
-  border-left: 2px solid var(--amber);
+  border-left: 2px solid var(--accent);
   margin: 2rem 0;
   padding: 0.5rem 0 0.5rem 1.5rem;
   font-style: italic;
@@ -137,10 +97,10 @@ a:hover { text-decoration-color: var(--ink); }
   font-size: 0.85rem;
   color: var(--muted);
 }
-.ref-link a { color: var(--amber); text-decoration-color: var(--amber); }
+.ref-link a { color: var(--accent); text-decoration-color: var(--accent); }
 
 .chapter-next{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);}
-.chapter-next a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);text-decoration:none;transition:opacity 0.15s;}
+.chapter-next a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;transition:opacity 0.15s;}
 .chapter-next a:hover{opacity:0.7;}
 .chapter-next .coming-next{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
 
@@ -159,7 +119,7 @@ footer {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 1px;
 }
@@ -167,7 +127,7 @@ a:focus-visible {
 </head>
 <body>
 
-<a class="back-link" href="../index.html">&larr; The Writer</a>
+<a class="back-link" href="../index.html#writer">&larr; The Writer</a>
 
 <nav class="chapter-nav" aria-label="Article chapters">
   <span class="active">Chapter 1</span>

@@ -4,45 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Warner Day 1: Sunday, June 14 — An Unreliable Translator</title>
+<link rel="stylesheet" href="../tokens.css">
 <style>
-:root{--ground:#F2EDE3;--ground-mid:#EAE4D6;--ink:#1B3A4B;--muted:rgba(27,58,75,0.52);--amber:#C4883A;--rule:rgba(196,136,58,0.22);--rule-dark:rgba(27,58,75,0.18);}
-@media(prefers-color-scheme:dark){:root{--ground:#0B1E28;--ground-mid:#0F2532;--ink:#E8DDD2;--muted:rgba(232,221,210,0.52);--amber:#D09652;--rule:rgba(208,150,82,0.20);--rule-dark:rgba(232,221,210,0.14);}}
-:root[data-theme="dark"]{--ground:#0B1E28;--ground-mid:#0F2532;--ink:#E8DDD2;--muted:rgba(232,221,210,0.52);--amber:#D09652;--rule:rgba(208,150,82,0.20);--rule-dark:rgba(232,221,210,0.14);}
-:root[data-theme="light"]{--ground:#F2EDE3;--ground-mid:#EAE4D6;--ink:#1B3A4B;--muted:rgba(27,58,75,0.52);--amber:#C4883A;--rule:rgba(196,136,58,0.22);--rule-dark:rgba(27,58,75,0.18);}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Times New Roman',Times,serif;background:var(--ground);background-image:linear-gradient(170deg,var(--ground) 0%,var(--ground-mid) 100%);background-attachment:fixed;color:var(--ink);line-height:1.8;max-width:720px;margin:0 auto;padding:2rem 1.5rem 5rem;}
-.back-link{display:inline-block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);text-decoration:none;margin-bottom:2rem;transition:opacity 0.15s;}
+body{font-family:var(--font-body);background:var(--ground);background-image:linear-gradient(170deg,var(--ground) 0%,var(--ground-mid) 100%);background-attachment:fixed;color:var(--ink);line-height:1.8;max-width:720px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.back-link{display:inline-block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-bottom:2rem;transition:opacity 0.15s;}
 .back-link:hover{opacity:0.7;}
 .chapter-nav{font-size:0.72rem;letter-spacing:0.10em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:baseline;}
 .chapter-nav a{color:var(--muted);text-decoration:none;transition:color 0.15s;}
 .chapter-nav a:hover{color:var(--ink);}
 .chapter-nav .active{color:var(--ink);font-weight:600;}
-.chapter-nav .coming{color:rgba(27,58,75,0.22);pointer-events:none;}
-@media(prefers-color-scheme:dark){.chapter-nav .coming{color:rgba(232,221,210,0.20);}}
-:root[data-theme="dark"] .chapter-nav .coming{color:rgba(232,221,210,0.20);}
-header{border-bottom:1px solid var(--rule-dark);margin-bottom:2.25rem;padding-bottom:1.25rem;}
+.chapter-nav .coming{color:var(--rule-strong);pointer-events:none;}
+header{border-bottom:1px solid var(--rule-strong);margin-bottom:2.25rem;padding-bottom:1.25rem;}
 h1{font-size:1.75rem;font-weight:normal;font-style:italic;line-height:1.2;}
 p{margin-bottom:1.5em;}
 .intro-recap{font-style:italic;color:var(--muted);font-size:0.95rem;padding-bottom:1.5em;border-bottom:1px solid var(--rule);margin-bottom:2rem;}
 .intro-recap strong{font-style:normal;color:var(--ink);}
-.itinerary{border-left:2px solid var(--amber);padding:0.75rem 0 0.75rem 1.25rem;margin:0 0 2.25rem;}
-.itinerary .itin-day{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:0.6rem;}
+.itinerary{border-left:2px solid var(--accent);padding:0.75rem 0 0.75rem 1.25rem;margin:0 0 2.25rem;}
+.itinerary .itin-day{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem;}
 .itinerary ul{list-style:none;font-size:0.88rem;color:var(--muted);}
 .itinerary ul li{margin-bottom:0.3rem;padding-left:1em;position:relative;}
-.itinerary ul li::before{content:'\2014';position:absolute;left:0;color:var(--amber);}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:1px;text-underline-offset:2px;transition:text-decoration-color 0.15s;}
+.itinerary ul li::before{content:'\2014';position:absolute;left:0;color:var(--accent);}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px;transition:text-decoration-color 0.15s;}
 a:hover{text-decoration-color:var(--ink);}
 .chapter-next{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);}
-.chapter-next a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);text-decoration:none;transition:opacity 0.15s;}
+.chapter-next a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;transition:opacity 0.15s;}
 .chapter-next a:hover{opacity:0.7;}
 footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:0.78rem;color:var(--muted);letter-spacing:0.01em;}
 @media(max-width:560px){body{padding:1.25rem 1rem 3.5rem;}h1{font-size:1.45rem;}}
-a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:1px;}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:1px;}
 </style>
 </head>
 <body>
 
-<a class="back-link" href="../index.html">&larr; The Writer</a>
+<a class="back-link" href="../index.html#writer">&larr; The Writer</a>
 
 <nav class="chapter-nav" aria-label="Article chapters">
   <a href="ftf-disney-ch1.html">Chapter 1</a>

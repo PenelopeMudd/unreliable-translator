@@ -1,0 +1,64 @@
+/* ============================================================
+   DESIGN TOKENS — An Unreliable Translator
+   Every page on the site reads its colors and typeface from
+   this one file. Change a value here and all 19 pages follow.
+
+   Direction (Kim, Nov 24 2026): "pastel mermaid."
+   The values below are the working set that was already on the
+   front page. They are a starting point, yours to replace.
+
+   Token          Used for
+   --ground       page background
+   --ground-mid   second background tone (gradient end, panels)
+   --ink          body text and headings
+   --muted        secondary text, labels, captions
+   --accent       links, eyebrows, small rules, focus ring
+   --rule         hairline dividers (accent at low opacity)
+   --rule-strong  heavier dividers (ink at low opacity)
+   --font-body    the one typeface, set site-wide
+   ============================================================ */
+
+/* Light theme (default) */
+:root{
+  --ground:#EDF7F8;
+  --ground-mid:#DFF0F2;
+  --ink:#1A4248;
+  --muted:rgba(26,66,72,0.52);
+  --accent:#2A9EA4;
+  --rule:rgba(42,158,164,0.22);
+  --rule-strong:rgba(26,66,72,0.18);
+  --font-body:'Times New Roman',Times,serif;
+}
+
+/* Dark theme: follows the visitor's device setting */
+@media(prefers-color-scheme:dark){
+  :root{
+    --ground:#0D2B31;
+    --ground-mid:#122F36;
+    --ink:#D6EFF2;
+    --muted:rgba(214,239,242,0.52);
+    --accent:#3EC4CA;
+    --rule:rgba(62,196,202,0.20);
+    --rule-strong:rgba(214,239,242,0.14);
+  }
+}
+
+/* Explicit overrides, if a theme switch is ever added */
+:root[data-theme="dark"]{
+  --ground:#0D2B31;
+  --ground-mid:#122F36;
+  --ink:#D6EFF2;
+  --muted:rgba(214,239,242,0.52);
+  --accent:#3EC4CA;
+  --rule:rgba(62,196,202,0.20);
+  --rule-strong:rgba(214,239,242,0.14);
+}
+:root[data-theme="light"]{
+  --ground:#EDF7F8;
+  --ground-mid:#DFF0F2;
+  --ink:#1A4248;
+  --muted:rgba(26,66,72,0.52);
+  --accent:#2A9EA4;
+  --rule:rgba(42,158,164,0.22);
+  --rule-strong:rgba(26,66,72,0.18);
+}
