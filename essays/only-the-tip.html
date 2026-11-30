@@ -67,8 +67,8 @@ body{font-family:var(--font-body);background:var(--ground);color:var(--ink);line
 .book-bar button:focus-visible,.book-bar a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 body.reading{overflow:hidden;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-.cover{display:block;width:min(100%,520px);height:auto;margin:0 auto;}
-.turn-link.top{margin:24px 0 56px;}
+.cover{display:block;width:auto;max-width:min(100%,520px);max-height:calc(100vh - 190px);height:auto;margin:0 auto;}
+.turn-link.top{margin:18px 0 56px;font-size:0.85rem;}
 .essay-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-align:center;}
 @media(max-width:700px){
   .essay-nav{padding:14px 20px;}
@@ -187,7 +187,8 @@ body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:i
     shown=(d>0)?0:steps().length;
     draw();paint();
   }
-  function open(){i=0;shown=0;draw();book.hidden=false;document.body.classList.add('reading');next.focus();}
+  // The reader has just seen the cover on the page, so Click here opens on page 2; Back reaches the cover.
+  function open(){i=Math.min(1,pages.length-1);shown=0;draw();paint();book.hidden=false;document.body.classList.add('reading');next.focus();}
   function close(){book.hidden=true;document.body.classList.remove('reading');}
   function route(){if(location.hash==='#turn')open();else close();}
   back.addEventListener('click',function(){go(-1);});
