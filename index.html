@@ -51,8 +51,7 @@ nav{
 .home-rule{width:40px;height:2px;background:var(--accent);margin-bottom:28px;}
 .home-title{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:normal;font-style:italic;line-height:1.1;text-wrap:balance;margin-bottom:22px;letter-spacing:-0.01em;}
 .home-sub{font-size:1rem;color:var(--muted);font-style:italic;}
-.logo-plate{max-width:840px;margin:0 0 56px;padding:clamp(12px,2.4vw,28px);background:#fff;border:1px solid var(--rule);}
-.logo-plate img{display:block;width:100%;height:auto;}
+.home-logo{display:block;width:150px;height:auto;margin:0 0 30px;}
 .featured{max-width:840px;margin:0 0 56px;text-align:center;}
 .featured-link{display:inline-block;padding:16px 32px;border:1px solid var(--accent);color:var(--ink);font-family:inherit;font-size:1.05rem;font-style:italic;text-decoration:none;transition:background 0.15s,color 0.15s;}
 .featured-link:hover,.featured-link:focus-visible{background:var(--accent);color:var(--ground);}
@@ -135,11 +134,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 </nav>
 
 <div class="page active" id="page-home">
-  <!-- THE LOGO LEADS (Kim, Nov 24 2026): "the top to a set of doors." -->
-  <div class="logo-plate">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto,w_1200/unreliable-translator/cissy-logo.jpg" width="2000" height="1214" alt="Cissy, a hand-drawn worm in green, blue and purple. Lettered up her side: A Peep This Production!!">
-  </div>
   <div class="home-head">
+    <!-- THE LOGO LEADS (Kim, Nov 24 2026): "the top to a set of doors." Kept small: a logo mark (Kim, Nov 29 2026: "Like subtle."). -->
+    <img class="home-logo" src="https://res.cloudinary.com/ndeyfmdc/image/upload/e_make_transparent:12,f_png,w_480/unreliable-translator/cissy-logo.jpg" width="480" height="291" alt="Cissy, Kim Starkey&rsquo;s hand-drawn worm logo">
     <div class="home-rule"></div>
     <h1 class="home-title">An Unreliable Translator</h1>
     <p class="home-sub">Translation is never clean.</p>
