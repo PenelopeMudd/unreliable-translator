@@ -163,7 +163,10 @@ body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:i
   var pages=[].map.call(wrap.querySelectorAll('section.page'),function(sec){return sec.cloneNode(true);});
   var book=document.getElementById('book'),stage=document.getElementById('book-stage');
   var back=document.getElementById('book-back'),next=document.getElementById('book-next');
-  var i=0;
+  var i=0, shown=0;
+  // Page 3's four stretches come one click at a time (Kim, Nov 30 2026). The page layout holds; the slots wait.
+  function steps(){return pages[i]?pages[i].querySelectorAll('.row.r4 img'):[];}
+  function paint(){[].forEach.call(steps(),function(im,k){im.style.visibility=(k<shown)?'visible':'hidden';});}
   function fit(){
     var pg=pages[i]; if(!pg||i===0)return;
     var W=stage.clientWidth-32, H=stage.clientHeight-28;
@@ -176,8 +179,15 @@ body,.essay-nav,.book{background-color:var(--paper);background-image:url("data:i
     fit(); [].forEach.call(pages[i].querySelectorAll('img'),function(im){if(!im.complete)im.addEventListener('load',fit,{once:true});});
   }
   window.addEventListener('resize',function(){if(!book.hidden)fit();});
-  function go(d){var n=i+d;if(n<0||n>=pages.length)return;i=n;draw();}
-  function open(){i=0;draw();book.hidden=false;document.body.classList.add('reading');next.focus();}
+  function go(d){
+    var st=steps();
+    if(d>0&&shown<st.length){shown++;paint();return;}
+    if(d<0&&st.length&&shown>0){shown--;paint();return;}
+    var n=i+d;if(n<0||n>=pages.length)return;i=n;
+    shown=(d>0)?0:steps().length;
+    draw();paint();
+  }
+  function open(){i=0;shown=0;draw();book.hidden=false;document.body.classList.add('reading');next.focus();}
   function close(){book.hidden=true;document.body.classList.remove('reading');}
   function route(){if(location.hash==='#turn')open();else close();}
   back.addEventListener('click',function(){go(-1);});
