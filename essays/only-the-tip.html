@@ -21,8 +21,6 @@ body{font-family:var(--font-body);background:var(--ground);color:var(--ink);line
 .comic-wrap{max-width:1060px;margin:0 auto;padding:64px 32px 100px;}
 .essay-meta{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
 .essay-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:normal;font-style:italic;line-height:1.1;margin-bottom:40px;letter-spacing:-0.01em;border-bottom:1px solid var(--rule);padding-bottom:28px;}
-.section-label{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin:48px 0 16px;}
-.section-label:first-of-type{margin-top:0;}
 .row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;}
 .row img{display:block;height:auto;min-width:0;}
 .row.r3 img:nth-child(1){flex:586;width:0;}
@@ -37,6 +35,22 @@ body{font-family:var(--font-body);background:var(--ground);color:var(--ink);line
 .row.dog img:nth-child(2){flex:708;width:0;}
 .row.dog img:nth-child(3){flex:726;width:0;}
 .caption{font-style:italic;font-size:1rem;margin:0 0 8px;padding:10px 14px;border:1px solid var(--rule);background:var(--ground-mid);}
+.turn-link{display:block;text-align:center;margin-top:48px;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;}
+.turn-link:hover{opacity:0.7;}
+.book{position:fixed;inset:0;z-index:50;background:var(--ground);display:flex;flex-direction:column;}
+.book[hidden]{display:none;}
+.book-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 16px 8px;}
+.book-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;}
+.book-stage > img{width:min(100%,900px);height:auto;}
+.book-stage .group{display:flex;flex-direction:column;gap:8px;max-width:100%;max-height:100%;min-height:0;}
+.book-stage .group .row{margin:0;min-height:0;}
+.book-stage .group .caption{margin:0;}
+.book-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 20px;}
+.book-bar button,.book-bar a{font-family:inherit;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:none;padding:8px 4px;}
+.book-bar button[disabled]{visibility:hidden;}
+.book-bar a{color:var(--muted);}
+.book-bar button:focus-visible,.book-bar a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+body.reading{overflow:hidden;}
 .essay-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-align:center;}
 @media(max-width:700px){
   .essay-nav{padding:14px 20px;}
@@ -58,49 +72,104 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
   <p class="essay-meta">Feline Entries &middot; Schr&ouml;dinger&rsquo;s Indoor Cat</p>
   <h1 class="essay-title">Only the Tip</h1>
 
-  <h2 class="section-label">Blue makes her rounds</h2>
   <div class="row r3">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/01.png" width="586" height="345" alt="Panel 1. Blue walks past Mama's feet in pink and green fluffy socks, by the green back door.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/02.png" width="477" height="345" alt="Panel 2. Blue crosses the rug.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/03.png" width="475" height="345" alt="Panel 3. Blue sits at the window watching a bird at the feeder.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/01.png" width="586" height="345" alt="Blue walks past Mama's feet in pink and green fluffy socks, by the green back door.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/02.png" width="477" height="345" alt="Blue crosses the rug.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/03.png" width="475" height="345" alt="Blue sits at the window watching a bird at the feeder.">
   </div>
   <div class="row r3">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/04.png" width="586" height="327" alt="Panel 4. Blue walks past Mama's bare feet by the back door.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/05.png" width="477" height="327" alt="Panel 5. Blue crosses the rug again.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/06.png" width="475" height="327" alt="Panel 6. Blue loafs at the window by the empty feeder.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/04.png" width="586" height="327" alt="Blue walks past Mama's bare feet by the back door.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/05.png" width="477" height="327" alt="Blue crosses the rug again.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/06.png" width="475" height="327" alt="Blue loafs at the window by the empty feeder.">
   </div>
   <div class="row r3">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/07.png" width="586" height="339" alt="Panel 7. The back door stands ajar. Mama's feet are in striped and polka-dot socks. Caption: Mama always says, “Not even the tip.”">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/08.png" width="477" height="339" alt="Panel 8. Blue walks on as one ear turns.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/09.png" width="475" height="339" alt="Panel 9. Blue sprawls at the window, her tail draped over the panel border.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/07.png" width="586" height="339" alt="The back door stands ajar. Mama's feet are in striped and polka-dot socks. Caption: Mama always says, “Not even the tip.”">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/08.png" width="477" height="339" alt="Blue walks on as one ear turns.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/09.png" width="475" height="339" alt="Blue sprawls at the window, her tail draped over the panel border.">
   </div>
 
-  <h2 class="section-label">The indoor life</h2>
   <div class="row r1">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/10.png" width="1010" height="384" alt="Panel 10. Blue sleeps curled on her cushion. Caption: I never gave this much thought. I am an Indoor Cat. I have always been an Indoor Cat. It is a good life.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/10.png" width="1010" height="384" alt="Blue sleeps curled on her cushion. Caption: I never gave this much thought. I am an Indoor Cat. I have always been an Indoor Cat. It is a good life.">
   </div>
   <div class="row r1">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/11.png" width="1010" height="374" alt="Panel 11. Blue rises from her cushion. Caption: Every morning, I rise when I am ready.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/11.png" width="1010" height="374" alt="Blue rises from her cushion. Caption: Every morning, I rise when I am ready.">
   </div>
   <p class="caption">I stretch each leg individually, because rushing is how one pulls something.</p>
   <div class="row r4">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/12.png" width="257" height="289" alt="Panel 12. A front paw reaches along the floor.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/13.png" width="223" height="289" alt="Panel 13. The other front paw lifts.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/14.png" width="296" height="289" alt="Panel 14. A hind leg extends straight back.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/15.png" width="254" height="289" alt="Panel 15. The other hind leg stretches sideways.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/12.png" width="257" height="289" alt="A front paw reaches along the floor.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/13.png" width="223" height="289" alt="The other front paw lifts.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/14.png" width="296" height="289" alt="A hind leg extends straight back.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/15.png" width="254" height="289" alt="The other hind leg stretches sideways.">
   </div>
   <div class="row r1">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/16.png" width="1010" height="385" alt="Panel 16. Blue sets off across the floor. Caption: Then I find Dog.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/16.png" width="1010" height="385" alt="Blue sets off across the floor. Caption: Then I find Dog.">
   </div>
 
-  <h2 class="section-label">Dog&rsquo;s tail</h2>
   <div class="row dog">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/17.png" width="717" height="714" alt="Panel 17. Blue spots Dog's feathered tail at the edge of the frame. Caption: Dog has a tail.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/18.png" width="708" height="714" alt="Panel 18. Blue swats the tail. Caption: I swipe it.">
-    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/19.png" width="726" height="714" alt="Panel 19. Blue walks off, head high, as Dog's nose edges in. Caption: This keeps him humble.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/17.png" width="717" height="714" alt="Blue spots Dog's feathered tail at the edge of the frame. Caption: Dog has a tail.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/18.png" width="708" height="714" alt="Blue swats the tail. Caption: I swipe it.">
+    <img src="https://res.cloudinary.com/ndeyfmdc/image/upload/f_auto,q_auto/only-the-tip/19.png" width="726" height="714" alt="Blue walks off, head high, as Dog's nose edges in. Caption: This keeps him humble.">
   </div>
 
+  <a class="turn-link" href="#turn">Turn the page instead of scrolling</a>
   <footer class="essay-footer">Kim Starkey &middot; 2026</footer>
 </main>
+<div class="book" id="book" hidden>
+  <div class="book-stage" id="book-stage" aria-live="polite"></div>
+  <div class="book-bar">
+    <button type="button" id="book-back">&larr; Back</button>
+    <a href="#" id="book-scroll">Scroll instead</a>
+    <button type="button" id="book-next">Next &rarr;</button>
+  </div>
+</div>
+<script>
+(function(){
+  var wrap=document.querySelector('.comic-wrap');
+  var pages=[];
+  // One picture per page. The stretch caption and panels 12-15 stay together as one page.
+  wrap.querySelectorAll('.row, .caption').forEach(function(el){
+    if(el.classList.contains('caption'))return;
+    if(el.classList.contains('r4')){
+      var g=document.createElement('div');g.className='group';
+      var cap=el.previousElementSibling;
+      if(cap&&cap.classList.contains('caption'))g.appendChild(cap.cloneNode(true));
+      g.appendChild(el.cloneNode(true));pages.push(g);return;
+    }
+    el.querySelectorAll('img').forEach(function(img){pages.push(img.cloneNode(true));});
+  });
+  var book=document.getElementById('book'),stage=document.getElementById('book-stage');
+  var back=document.getElementById('book-back'),next=document.getElementById('book-next');
+  var i=0;
+  function draw(){
+    stage.innerHTML='';stage.appendChild(pages[i]);
+    back.disabled=(i===0);next.disabled=(i===pages.length-1);
+  }
+  function go(d){var n=i+d;if(n<0||n>=pages.length)return;i=n;draw();}
+  function open(){i=0;draw();book.hidden=false;document.body.classList.add('reading');next.focus();}
+  function close(){book.hidden=true;document.body.classList.remove('reading');}
+  function route(){if(location.hash==='#turn')open();else close();}
+  back.addEventListener('click',function(){go(-1);});
+  next.addEventListener('click',function(){go(1);});
+  document.getElementById('book-scroll').addEventListener('click',function(e){
+    e.preventDefault();
+    if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+    close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(book.hidden)return;
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}
+    else if(e.key==='Escape'){document.getElementById('book-scroll').click();}
+  });
+  var x0=null;
+  stage.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>40)go(dx<0?1:-1);
+  },{passive:true});
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
 </body>
 </html>
